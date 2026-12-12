@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Games - Saksham Garg</title>
+<meta name="description" content="Play and download games made by Saksham Garg.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saksham Garg">
+<meta property="og:title" content="My Games - Saksham Garg">
+<meta property="og:description" content="Play and download games made by Saksham Garg.">
+<meta property="og:image" content="https://sakshamgarg450.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sakshamgarg450.github.io/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Saksham Garg</div>
+  <nav><a href="games.html">Games</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="backbar"><a class="back" href="index.html" aria-label="Back to home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></a></div>
+<main>
+<section class="block" id="work"><h2>My games</h2><div class="grid" id="games"></div></section>
+<p class="copy">&copy; 2026 Saksham Garg</p>
+</main>
+<script src="games.js"></script>
+<script>
+games.forEach(g => {
+  const card = document.createElement("a");
+  card.className = "card";
+  card.href = "game.html#" + encodeURIComponent(g.id);
+  const art = document.createElement("span"); art.className = "cover"; art.style.backgroundImage = `url("${g.image}")`;
+  if (g.video) {
+    const v = document.createElement("video");
+    v.src = g.video; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true");
+    art.append(v);
+    card.addEventListener("mouseenter", () => { v.play().catch(() => {}); });
+    card.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
+    card.addEventListener("focus", () => { v.play().catch(() => {}); });
+    card.addEventListener("blur", () => { v.pause(); v.currentTime = 0; });
+  }
+  const name = document.createElement("b"); name.textContent = g.name;
+  const info = document.createElement("em"); info.textContent = g.info;
+  card.append(art, name, info);
+  document.getElementById("games").append(card);
+});
+</script>
+</body>
+</html>

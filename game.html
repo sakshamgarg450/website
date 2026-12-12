@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game - Saksham Garg</title>
+<meta name="description" content="Play and download games made by Saksham Garg.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saksham Garg">
+<meta property="og:title" content="Game - Saksham Garg">
+<meta property="og:description" content="Play and download games made by Saksham Garg.">
+<meta property="og:image" content="https://sakshamgarg450.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sakshamgarg450.github.io/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Saksham Garg</div>
+  <nav><a href="games.html">Games</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="backbar"><a class="back" href="games.html" aria-label="Back to games"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></a></div>
+<main class="detail">
+  <h1 id="name">Game not found</h1>
+  <p id="info"></p>
+  <div id="content" hidden>
+    <div class="shot" id="shot" style="margin-top:20px"></div>
+    <div class="option about" id="about"></div>
+    <h2 class="play">Play The Game</h2>
+    <div class="options">
+      <div class="option"><h2>Play in browser</h2><p>Start playing instantly. Nothing to install.</p><a class="get" id="play"></a></div>
+      <div class="option"><h2>Download the game</h2><p>Pick your device and play offline.</p><div class="btns"><a class="get android" id="downloadPc"></a><a class="get android" id="downloadAndroid"></a></div></div>
+    </div>
+    <div id="shotsBox" hidden><h2 class="play">Screenshots</h2><div class="gallery" id="gallery"></div></div>
+  </div>
+</main>
+<script src="games.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const g = games.find(x => x.id === (location.hash.slice(1) || new URLSearchParams(location.search).get("id")));
+if (g) {
+  document.title = g.name + " - Saksham Garg";
+  $("name").textContent = g.name; $("info").textContent = g.info; $("about").textContent = g.about + (g.controls ? "\n\nControls: " + g.controls : "");
+  $("shot").style.backgroundImage = `url("${g.banner || g.image}")`;
+  for (const [key, label] of [["play", "Play now"], ["downloadPc", "PC / Laptop"], ["downloadAndroid", "Mobile"]]) {
+    const a = $(key);
+    if (g[key]) { a.href = g[key]; a.textContent = label; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.textContent = key === "play" ? "Coming soon" : label + " (coming soon)"; a.classList.add("off"); }
+  }
+  if (g.trailer) {
+    const sh = $("shot"), v = document.createElement("video");
+    v.src = g.trailer; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
+    sh.append(v);
+    const on = () => { sh.classList.add("on"); v.play().catch(() => {}); };
+    const off = () => { sh.classList.remove("on"); v.pause(); v.currentTime = 0; };
+    sh.addEventListener("mouseenter", on); sh.addEventListener("mouseleave", off);
+    sh.addEventListener("click", () => sh.classList.contains("on") ? off() : on());
+  }
+  if (g.screenshots && g.screenshots.length) {
+    for (const src of g.screenshots) {
+      const im = document.createElement("img"); im.src = src; im.alt = g.name + " screenshot"; im.loading = "lazy";
+      im.addEventListener("click", () => { const lb = document.createElement("div"); lb.className = "lightbox"; const big = document.createElement("img"); big.src = src; lb.append(big); lb.addEventListener("click", () => lb.remove()); document.body.append(lb); });
+      $("gallery").append(im);
+    }
+    $("shotsBox").hidden = false;
+  }
+  if (g.layout === "portrait") {
+    $("shot").style.backgroundImage = `url("${g.portrait || g.image}")`;
+    const row = document.createElement("div"); row.className = "hero2";
+    const side = document.createElement("div"); side.className = "side";
+    const card = document.createElement("div"); card.className = "dlcard";
+    card.innerHTML = "<h2>Download the game</h2><p>Available for mobile. Tap the button to get it.</p>";
+    side.append(card);
+    const dl = $("downloadAndroid"); card.append(dl);
+    side.append($("about"));
+    if (g.downloadAndroid) dl.textContent = "Download for mobile";
+    const shotEl = $("shot"); shotEl.replaceWith(row); row.append(shotEl, side);
+    document.querySelector("h2.play").style.display = "none"; document.querySelector(".options").style.display = "none";
+  }
+  $("content").hidden = false;
+}
+</script>
+</body>
+</html>

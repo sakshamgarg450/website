@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saksham Garg - Game Developer Portfolio</title>
+<meta name="description" content="Games, characters and more by Saksham Garg. Play and download my games.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saksham Garg">
+<meta property="og:title" content="Saksham Garg - Game Developer Portfolio">
+<meta property="og:description" content="Games, characters and more by Saksham Garg. Play and download my games.">
+<meta property="og:image" content="https://sakshamgarg450.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sakshamgarg450.github.io/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Saksham Garg</div>
+  <nav><a href="games.html">Games</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="home">
+<section class="hero">
+  <div>
+    <span class="label">Game developer</span>
+    <h1>Hi, I'm <em>Saksham Garg</em></h1>
+    <p>I design and build playable experiences. Explore my projects and try them right in your browser.</p>
+    <a class="btn" href="games.html">Play my games</a>
+  </div>
+  <div class="stage">
+<svg viewBox="0 0 420 320" aria-hidden="true"><circle cx="210" cy="160" r="140" fill="#ffffff14"/>
+<path d="M355 55l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM78 60l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#ffc94d"/>
+<circle cx="70" cy="262" r="12" fill="#ff7a59"/><rect x="345" y="248" width="28" height="28" rx="6" fill="#4fd1c5" transform="rotate(18 359 262)"/></svg>
+<div class="scene" aria-label="Saksham's 3D cube character"><div class="ground"></div>
+<div class="cube" id="cube">
+<i class="bk"></i><i class="lf"></i><i class="rt"></i><i class="bt"></i><i class="tp"></i>
+<i class="bp dn"></i><i class="bp up"></i>
+<i class="bd bk"></i><i class="bd lf"></i><i class="bd rt"></i>
+<i class="fr"><b class="eye e1"></b><b class="eye e2"></b><b class="mouth"></b></i>
+<i class="bd fr"></i>
+</div></div>
+</div>
+</section>
+</div>
+<script>
+(function () {
+  const cube = document.getElementById("cube");
+  if (!cube) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tx = 0, ty = 0, cx = 0, cy = 0, used = false;
+  addEventListener("pointermove", e => {
+    used = true;
+    const r = cube.getBoundingClientRect();
+    const k = Math.max(innerWidth, 600) / 2.2;
+    tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / k));
+    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / k));
+  });
+  (function frame(t) {
+    if (!used && !still) { tx = Math.sin(t / 1400) * 0.4; ty = Math.sin(t / 2100) * 0.15; }
+    cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+    cube.style.transform = "rotateX(" + (-cy * 38 - 8) + "deg) rotateY(" + cx * 55 + "deg)";
+    requestAnimationFrame(frame);
+  })(0);
+})();
+</script>
+
+</body>
+</html>
