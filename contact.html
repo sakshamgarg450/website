@@ -35,5 +35,14 @@
 <p class="copy">&copy; 2026 Saksham Garg</p>
 </main>
 
+<script>
+(function () {
+  var back = document.querySelector(".backbar a.back"), title = document.querySelector("main h1, main h2");
+  if (!back || !title) return;
+  var row = document.createElement("div"); row.className = "titlerow";
+  title.parentNode.insertBefore(row, title); row.append(back, title);
+  var bar = document.querySelector(".backbar"); if (bar) bar.remove();
+})();
+</script>
 </body>
 </html>

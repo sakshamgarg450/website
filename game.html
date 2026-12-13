@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>html body > header{display:none !important}</style>
 </head>
 <body>
 <header>
@@ -83,6 +84,18 @@ if (g) {
   }
   $("content").hidden = false;
 }
+</script>
+<script>
+(function () {
+  var back = document.querySelector(".backbar a.back"), title = document.querySelector("main h1, main h2");
+  if (!back || !title) return;
+  var row = document.createElement("div"); row.className = "titlerow";
+  title.parentNode.insertBefore(row, title);
+  var info = document.getElementById("info");
+  if (title.tagName === "H1" && info) { var tt = document.createElement("div"); tt.className = "titletext"; tt.append(title, info); row.append(back, tt); }
+  else row.append(back, title);
+  var bar = document.querySelector(".backbar"); if (bar) bar.remove();
+})();
 </script>
 </body>
 </html>

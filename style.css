@@ -272,3 +272,22 @@ html .home{box-sizing:border-box;padding:24px 0;min-height:calc(100vh - var(--hh
 .uname{text-decoration:underline;text-decoration-color:#ffc94d;text-decoration-thickness:5px;text-underline-offset:5px;text-decoration-skip-ink:none;font-weight:700}
 @media(max-width:700px){html .me .portrait{margin-left:auto;margin-right:auto;max-width:300px}}
 .uname{text-decoration-thickness:2px;text-underline-offset:4px}
+html .backbar{padding-top:12px}
+html .back{width:38px;height:38px;border-radius:11px;box-shadow:0 4px 0 #5238ad}
+html .back svg{width:20px;height:20px}
+html .back:active{transform:translateY(3px);box-shadow:0 1px 0 #5238ad}
+html .backbar + main > .block{padding-top:10px}
+html .backbar + main.detail{padding-top:0}
+.titlerow{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+html .titlerow .back{flex:none}
+html .titlerow h1,html .titlerow h2{margin:0}
+main > .block:first-child,main.detail{padding-top:24px}
+html .titlerow:has(h2) .back{margin-bottom:13px}
+html .titlerow h2{margin-bottom:0 !important}
+html .titlerow:has(h2){margin-bottom:24px}
+html .titlerow:has(h2) .back{margin-bottom:0}
+html main .titlerow h2:not(#z){padding-bottom:2px !important}
+.titletext{min-width:0}
+html .titletext h1{margin:0}
+html .titletext #info{margin:2px 0 0;line-height:1.2}
+html .detail .titlerow{margin-bottom:4px}
